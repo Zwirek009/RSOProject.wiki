@@ -1,4 +1,4 @@
-"Temat: Aplikacja na prostych mikroserwisach
+Temat: Aplikacja na prostych mikroserwisach
 
 Założenia:
 - git, github,/ gitlab
@@ -20,4 +20,4 @@ Role, co najmniej:
 - x * programista (kierownik nie może programować),
 - architekt,
 - tester i prezenter,
-- odpowiedzialny za zbieranie i ujednolicanie dokumentacji (jeden pdf)."
+- odpowiedzialny za zbieranie i ujednolicanie dokumentacji (jeden pdf).
