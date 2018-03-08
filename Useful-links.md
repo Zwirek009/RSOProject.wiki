@@ -1,0 +1,1 @@
+Microservices replication -> https://www.linkedin.com/pulse/microservices-shared-data-second-look-nabil-hijazi/
