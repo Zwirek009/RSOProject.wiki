@@ -1,3 +1,6 @@
+Schemat przebiegu autoryzacji użytkownika oraz zarządzania sesją:
+![authorization scheme](https://github.com/Zwirek009/RSOProject/blob/master/wiki/authorization_scheme.png)
+
 Kontenery dockerowe odpowiedzialne za autoryzacje oraz uwierzytelnianie to:
 * redis - baza no-sql, key-value, zapisywane są w niej sesje w sposób ciasteczko:sesja, narazie wszystkie sesje zapisywane są w jednej instancji redisa, można zrobić to tak, że redis będzie zapisywał sesje na dysku, wtedy wiele instancji redisa może korzystać z jednej pamięci. Jeżeli teraz redis przestanie działać to tracimy wszystkie sesje, jeżeli zapiszemy dane na dysku to redis po ponownym uruchomieniu ciągle będzie zwracał stworzone wcześniej sesje. Czas trwania sesji ustawiany jest w propertiesach auth-service.
 
