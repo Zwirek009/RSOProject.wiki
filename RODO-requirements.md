@@ -6,3 +6,4 @@ RODO require functionality described below:
 * User can cancel it's agreement or request data deletion.
 * In both cases data should be deleted in 1 month.
 * Also data in backups should be modified. Backups are usually made for data safety or for archiving reasons. In the first case proposed [[link]](http://prawo.gazetaprawna.pl/artykuly/1100969,giodo-usuniecie-danych-osobowych-kopia-zapasowa.html) method for dealing with RODO is to create auxiliary list of records which should be removed during backup restore. In second case data should be deleted immediately, so this two things must be separated.
+
