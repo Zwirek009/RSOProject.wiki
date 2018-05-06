@@ -6,6 +6,8 @@ Kontenery dockerowe odpowiedzialne za autoryzacje oraz uwierzytelnianie to:
 set-cookie:'utworzone ciasteczko sesyjne'
   * DELETE sessions(wylogowanie): dane w headerze: cookie:'ciasteczko', zwraca OK jezeli się udało
   * GET users/current(zapytanie o zalogowanego usera): dane w headerze: cookie:'ciasteczko', zwraca id zalogowanego usera, lub 401(unathorized) jezeli ciasteczko nie odnosi się do akutalnej sesji.
-Endpointy mogą wydawać się dziwne, są jednak jak najbardziej naturalne z punktu widzenia REST (warte przeczytania https://martinfowler.com/articles/richardsonMaturityModel.html !!!)
+
+Endpointy mogą wydawać się dziwne, są jednak jak najbardziej naturalne z punktu widzenia REST 
+(warte przeczytania https://martinfowler.com/articles/richardsonMaturityModel.html !!!)
 
 * api-gateway: jest to jedyny serwis widoczny z zewnątrz siecu dockerowej, są w nim zawarte zasady bezpieczeństwa aplikacji. Serwis pełni role proxy przekazującego kolejne zapytania do poszczególnych serwisów. Zasady bezpieczeńśtwa oraz reguły przekierowywania zapytań zawarte są w pliku rules.json. Api-gateway w momencie wykonywania requesta do chronionego zasobu, odpytuje najpierw auth-serwis pod endpoint users/current(dołączając oczywiście ciasteczko z headera), jeżeli auth-servie odpowie statusem OK, oraz id usera, to api-gateway do headera requesta dodaje userId:'id usera' i wysyła zapytanie do odpowiedniego serwisu który z headera pobiera id zalogowanego usera. Jest to jedyny sposób zabezpieczenia serwisów, serwisy same w sobie nie są zabezpieczone w żaden inny sposób, dlatego też nie mogą być widoczne z zewnątrz dockera( w pełni ufają api-gateway, który posiada reguły bezpieczeństwa).
