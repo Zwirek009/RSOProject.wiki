@@ -1,5 +1,5 @@
-As RODO was introduced in May, our service should be compatible with new law.
-RODO require functionality described below
+As RODO was introduced in May, our service should be compatible with the new law.
+RODO require functionality described below:
 * User must agree for personal data storage in system
 * User must be informed how it's data will be processed, when it will be deleted and who will get access to it/use it and why.
 * User can request it's all personal data. (can be provided in pdf for example)
