@@ -1,0 +1,1 @@
+As RODO was introduced in May, our service should be compatible with new law.
