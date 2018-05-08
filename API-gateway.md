@@ -20,7 +20,7 @@ Przekazuje zapytania związane z rejestracją/logowaniem/usuwaniem użytkownikó
 Przekazuje zapytania dostępne zarówno dla niezalogowanych jak i dla zalogowanych użytkowników.
 
 W przypadku zalogowanych użytkowników, weryfikuje ważność/poprawność sesji w cookie przez
-odpytanie auth-service. Po weryfikacji sesji, api-gateway dodaje (tylko przy metodach GET i HEAD ) do request body parametr `user_id` z którego
+odpytanie auth-service. Po weryfikacji sesji, api-gateway dodaje (tylko przy metodach POST i DELETE) do request body parametr `user_id` z którego
 beer-service później kożysta przy zapytaniach do bazy danych.
 
 # Przykład
