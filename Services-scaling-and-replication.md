@@ -13,7 +13,7 @@ Rój instancji serwisu składa się z jednostek:
 * instancji mikroserwisów rozłożonych na jeden lub wiele hostów
 * instancji baz danych z których korzystają mikroserwisy, na każdym hoście na którym działa jeden rodzaj mikroserwisu musi działać jedna instancja bazy danych.
 
-Dzięki zastosowaniu co najmniej kilku instancji serwisów w przypadku awarii części z nich, serwisy (a tym samym rój ich instancji) nadal będą funkcjonować prawidłowo - narzędzie automatycznie rozdysponuje ruch pomiędzy działające instancje.
+Używając co najmniej kilku instancji serwisów w przypadku awarii części z nich, mikroserwisy (a tym samym rój ich instancji) nadal będą funkcjonować prawidłowo - narzędzie automatycznie rozdysponuje ruch pomiędzy działające instancje.
 
 Dzięki zastosowaniu Docker Swarm będzie możliwe także niezależne skalowanie każdego z mikroserwisów w zależności od ich obciążenia, dzięki czemu maksymalnie wykorzystamy dostępne zasoby, aby zapewnić jak najlepszą wydajność całego systemu.
 
