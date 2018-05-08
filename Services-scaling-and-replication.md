@@ -5,8 +5,8 @@ Każdy mikroserwis wchodzący w skład projektu może być replikowany niezależ
 Do obsługi skalowalności planujemy wykorzystać Docker Swarm. Narzędzie to pozwala na elastyczną skalowalność rozwiązania opartą na replikacji kontenerów (budowanie tzw. _swarm_ czyli roju serwisów) na jednej lub więcej maszyn hostujących. Docker Swarm pozwala na automatyczne równoważenie obciążenia pomiędzy instancjami replikowanych serwisów. Odwołanie do którejkolwiek instancji powoduje zastosowanie algorytmów równoważenia obciążenia i możliwie optymalnie przekierowuje obciążenie pomiędzy instancjami (ang. _load balancing_).
 
 Rój instancji serwisu składa się z jednostek:
-* master - jednostka sterująca wykonywaniem akcji (zadań) w roju
-* slave - jednostka wykonująca akcje przydzielone jej przez jednostkę master
+* _manager_ - jednostka sterująca wykonywaniem akcji (zadań) w roju
+* _worker_ - jednostka wykonująca akcje przydzielone jej przez jednostkę master
 
 Propozycja
 Rój instancji serwisu składa się z jednostek:
