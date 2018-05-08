@@ -25,7 +25,7 @@ beer-service później kożysta przy zapytaniach do bazy danych.
 
 # Przykład
 
-Przykład zalogowania użytkownika i dodania nowego ogłoszenia piwa (przy załośeniu że api-gateway stoi na `localhost:3000`):
+Przykład zalogowania użytkownika i dodania nowego ogłoszenia piwa (przy założeniu że api-gateway stoi na `localhost:3000`):
 ```
 curl -X POST -c cookies 'http://localhost:3000/api/sessions' -d'username=user&password=user'
 curl -X GET -b cookies -c cookies 'http://localhost:3000/api/users/current'
