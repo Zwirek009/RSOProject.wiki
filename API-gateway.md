@@ -1,7 +1,7 @@
 # Technologie
 
 Serwis napisany jest w języku JavaScript.
-Używa środowiska uruchomieniowego Node.js i frameworku Koa.
+Używa środowiska uruchomieniowego [Node.js](https://nodejs.org/en/) i frameworku [Koa](https://koajs.com/).
 
 # Funkcjonalność
 
