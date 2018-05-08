@@ -7,4 +7,11 @@ Do obsługi skalowalności planujemy wykorzystać Docker Swarm. Narzędzie to po
 ## Uwaga do aktualnego stanu realizacji systemu
 Do prawidłowego funkcjonowania replikacji opartej na Docker Swarm należy wydzielić używane bazy danych poza kontenery mikroserwisów. Kontenery z bazami danych nie powinny być replikowane przy użyciu Docker Swarm (więcej o replikacji bazy danych w wiki ...TODO odnośnik...)
 
+
+### Propozycja: Uwaga do aktualnego stanu realizacji systemu
+Do prawidłowego funkcjonowania replikacji opartej na Docker Swarm z kontenerów mikroserwisów należy wydzielić bazy danych do oddzielnych kontenerów. 
+Kontenery z bazami danych nie powinny być replikowane w taki sam sposób jak mikroserwisy. Na jeden host powinna przypadać jedna instancja bazy danych w celu ograniczenia używanej przestrzeni dyskowej przy jednoczesnym zapewnieniu szybkiego dostępu. (więcej o replikacji bazy danych w wiki ...TODO odnośnik...)
+
+
+
 TODO do dopieszczenia
