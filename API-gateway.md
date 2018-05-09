@@ -25,7 +25,7 @@ beer-service później kożysta przy zapytaniach do bazy danych.
 
 # Przykład
 
-Przykład zalogowania użytkownika, dodania 2 ogłoszeń piw (przy założeniu że api-gateway stoi na `localhost:3000`)
+Przykład zalogowania użytkownika, pobrania listy dostępnych regionów, dodania ogłoszenia piwa (przy założeniu że api-gateway stoi na `localhost:3000`)
 oraz pobrania po id użytkownika jego piw (id bieżącego użytkownika zwraca endpoint `/api/users/current`) :
 ```
 #!/bin/env bash
@@ -45,11 +45,10 @@ printf '\n'
 printf '\n------ADD AND GET BEER------------------\n'
 printf '\n-----Add beer\n'
 curl -X POST -b cookies -c cookies 'http://localhost:3000/api/beer/add' -d 'name=name1&style=style1&abv=1&blg=2&ibu=3&date=4&left=5&price=6&desc=desc1&regionId=1'
-printf '\n-----Add beer\n'
-curl -X POST -b cookies -c cookies 'http://localhost:3000/api/beer/add' -d 'name=name1&style=style1&abv=1&blg=2&ibu=3&date=4&left=5&price=6&desc=desc1&regionId=1'
 printf '\n-----Get list of beers for user\n'
 curl -b cookies -c cookies -X GET 'http://localhost:3000/api/beer/get_by_user/1'
 printf '\n'
+
 
 
 
