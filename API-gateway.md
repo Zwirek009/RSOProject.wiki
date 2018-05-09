@@ -23,13 +23,32 @@ W przypadku zalogowanych użytkowników, weryfikuje ważność/poprawność sesj
 odpytanie auth-service. Po weryfikacji sesji, api-gateway dodaje (tylko przy metodach POST i DELETE) do request body parametr `user_id` z którego
 beer-service później kożysta przy zapytaniach do bazy danych.
 
-# Przykład
+# Przykłady
 
-Przykład zalogowania użytkownika i dodania nowego ogłoszenia piwa (przy założeniu że api-gateway stoi na `localhost:3000`):
+Przykład zalogowania użytkownika, dodania 2 ogłoszeń piw (przy założeniu że api-gateway stoi na `localhost:3000`)
+oraz pobrania po id użytkownika jego piw (id użytkownika zwraca endpoint `/api/users/current`) :
 ```
-curl -X POST -c cookies 'http://localhost:3000/api/sessions' -d'username=user&password=user'
+#!/bin/env bash
+
+printf '\n------LOGIN------------------\n'
+curl -X POST -c cookies 'http://localhost:3000/api/sessions' -d'username=user@gmail.com&password=user'
+printf '\n----Get current user data:\n'
 curl -X GET -b cookies -c cookies 'http://localhost:3000/api/users/current'
-curl -X POST -b cookies -c cookies 'http://localhost:3000/api/beer/add' -d 'name=name1&style=style1&abv=1&blg=2&ibu=3&date=4&left=5&price=6&desc=desc1&regionId=1'
+printf '\n\n\n'
+
+
+printf '\n------ADD AND GET BEER------------------\n'
+
+printf '\n-----Add first beer\n'
+curl -X POST -b cookies -c cookies 'http://localhost:3000/api/beer/add' -d '{ name:name1, style=style1, abv=1, blg=2, ibu=3, date=4, left=5, price=6, desc=desc1, regionId=1 }'
+
+printf '\n-----Add second beer\n'
+curl -X POST -b cookies -c cookies 'http://localhost:3000/api/beer/add' -d '{ name:name2, style=style2, abv=1, blg=2, ibu=3, date=4, left=5, price=6, desc=desc1, regionId=1 }'
+
+printf '\n-----Get list of beers for user\n'
+curl -b cookies -c cookies -X GET 'http://localhost:3000/api/beer/get_by_user/1'
+printf '\n'
+
 ```
 
 
