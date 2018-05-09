@@ -23,7 +23,7 @@ W przypadku zalogowanych użytkowników, weryfikuje ważność/poprawność sesj
 odpytanie auth-service. Po weryfikacji sesji, api-gateway dodaje (tylko przy metodach POST i DELETE) do request body parametr `user_id` z którego
 beer-service później kożysta przy zapytaniach do bazy danych.
 
-# Przykłady
+# Przykład
 
 Przykład zalogowania użytkownika, dodania 2 ogłoszeń piw (przy założeniu że api-gateway stoi na `localhost:3000`)
 oraz pobrania po id użytkownika jego piw (id użytkownika zwraca endpoint `/api/users/current`) :
