@@ -28,27 +28,33 @@ beer-service później kożysta przy zapytaniach do bazy danych.
 Przykład zalogowania użytkownika, pobrania listy dostępnych regionów, dodania ogłoszenia piwa (przy założeniu że api-gateway stoi na `localhost:3000`)
 oraz pobrania po id użytkownika jego piw (id bieżącego użytkownika zwraca endpoint `/api/users/current`) :
 ```
-#!/bin/env bash
+# host=http://rsohost1.westeurope.cloudapp.azure.com:3000
+# host="http://23.97.169.189:3000"
+host=http://localhost:3000
+header="X-Requested-With: XMLHttpRequest"
+cookies="-b cookies -c cookies"
 
 printf '\n------LOGIN------------------\n'
-curl -X POST -c cookies 'http://localhost:3000/api/sessions' -d'username=user@gmail.com&password=user'
-printf '\n----Get current user data:\n'
-curl -X GET -b cookies -c cookies 'http://localhost:3000/api/users/current'
-printf '\n\n\n'
+curl -H "$header" -X POST -c cookies "$host/api/sessions" -d'username=user@gmail.com&password=user' 
+printf '\n----Get current user data:\n' 
+curl -H "$header" -X GET $cookies "$host/api/users/current'"
+printf '\n\n\n' 
 
+printf '\n------GET REGIONS------------------\n' 
+curl -H "$header" $cookies -X GET "$host/api/region/get"
+printf '\n' 
 
-printf '\n------GET REGIONS------------------\n'
-curl -b cookies -c cookies -X GET 'http://localhost:3000/api/region/get'
+printf '\n------ADD BEER------------------\n' 
+printf '\n-----Add beer\n' 
+curl -H "$header" -X POST $cookies "$host/api/beer/add" -d 'name=name2&style=style1&abv=1&blg=2&ibu=3&date=2018-06-06&left=5&price=6&desc=desc1&regionId=1' 
+
+printf '\n------GET BEER------------------\n' 
+curl -H "$header" $cookies -X GET "$host/api/beer/get_by_user/1"
+printf '\n' 
+curl -H "$header" $cookies -X GET "$host/api/beer/find"
+printf '\n' 
+curl -H "$header" $cookies -X GET "$host/api/beer/find" -d 'name=name2'
 printf '\n'
-
-
-printf '\n------ADD AND GET BEER------------------\n'
-printf '\n-----Add beer\n'
-curl -X POST -b cookies -c cookies 'http://localhost:3000/api/beer/add' -d 'name=name1&style=style1&abv=1&blg=2&ibu=3&date=4&left=5&price=6&desc=desc1&regionId=1'
-printf '\n-----Get list of beers for user\n'
-curl -b cookies -c cookies -X GET 'http://localhost:3000/api/beer/get_by_user/1'
-printf '\n'
-
 
 
 
